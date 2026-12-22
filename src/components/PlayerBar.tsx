@@ -1,101 +1,156 @@
 "use client";
 
 import {
-  Pause,
-  Play,
+  ChevronUp,
   Repeat,
   Repeat1,
   Shuffle,
   SkipBack,
   SkipForward,
   Volume2,
+  VolumeX,
 } from "lucide-react";
-import { usePlayer } from "@/lib/player/PlayerContext";
+import type { CSSProperties } from "react";
+import { IconButton, LikeButton, PlayPauseButton } from "./buttons";
+import { TrackCover } from "./Cover";
+import { Ridge, seekFocus, SeekOverlay } from "./Ridge";
+import { usePeaks } from "@/lib/audio/peaks";
+import { formatTime } from "@/lib/format";
+import { usePlayer, useProgress } from "@/lib/player/PlayerContext";
 
-function fmt(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, "0")}`;
+export function ShuffleButton() {
+  const p = usePlayer();
+  return (
+    <IconButton label="Shuffle" on={p.shuffle} onClick={p.toggleShuffle}>
+      <Shuffle size={18} />
+    </IconButton>
+  );
 }
 
-export function PlayerBar() {
+export function RepeatButton() {
   const p = usePlayer();
-  const RepeatIcon = p.repeat === "one" ? Repeat1 : Repeat;
+  const Icon = p.repeat === "one" ? Repeat1 : Repeat;
+  const label = { off: "Repeat", all: "Repeat: whole queue", one: "Repeat: this song" }[p.repeat];
+  return (
+    <IconButton label={label} on={p.repeat !== "off"} onClick={p.cycleRepeat}>
+      <Icon size={18} />
+    </IconButton>
+  );
+}
+
+export function Volume() {
+  const p = usePlayer();
+  const level = p.muted ? 0 : p.volume;
+  return (
+    <div className="flex items-center gap-1">
+      <IconButton label={p.muted ? "Unmute" : "Mute"} onClick={p.toggleMute}>
+        {level === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
+      </IconButton>
+      <input
+        type="range"
+        min={0}
+        max={1}
+        step={0.01}
+        value={level}
+        onChange={(e) => p.setVolume(Number(e.target.value))}
+        aria-label="Volume"
+        className="slider w-24"
+        style={{ "--fill": `${level * 100}%` } as CSSProperties}
+      />
+    </div>
+  );
+}
+
+function SeekRidge() {
+  const p = usePlayer();
+  const { time, duration } = useProgress();
+  const peaks = usePeaks(p.current);
+  return (
+    <div className="flex w-full items-center gap-3 text-xs tabular-nums text-sage">
+      <span className="w-10 text-right">{formatTime(time)}</span>
+      <div className={`relative h-7 flex-1 rounded ${seekFocus}`}>
+        <Ridge peaks={peaks} played={duration ? time / duration : 0} className="size-full" />
+        <SeekOverlay time={time} duration={duration} onSeek={p.seek} />
+      </div>
+      <span className="w-10">{formatTime(duration || p.current?.durationSec)}</span>
+    </div>
+  );
+}
+
+function MiniProgress() {
+  const { time, duration } = useProgress();
+  return (
+    <div className="absolute inset-x-0 top-0 h-0.5 bg-ridge md:hidden">
+      <div className="h-full bg-bloom" style={{ width: `${duration ? (time / duration) * 100 : 0}%` }} />
+    </div>
+  );
+}
+
+export function PlayerBar({ onExpand }: { onExpand: () => void }) {
+  const p = usePlayer();
+  const track = p.current;
+  if (!track) return null;
 
   return (
-    <footer className="grid h-24 shrink-0 grid-cols-[1fr_2fr] items-center gap-4 border-t border-line bg-panel px-6 sm:grid-cols-[1fr_2fr_1fr]">
-      <div className="min-w-0">
-        {p.current ? (
-          <>
-            <p className="truncate text-sm font-medium">{p.current.title}</p>
-            <p className="truncate text-xs text-muted">{p.current.artist}</p>
-            {p.error && <p className="truncate text-xs text-red-400">{p.error}</p>}
-          </>
-        ) : (
-          <p className="text-sm text-muted">Nothing playing</p>
-        )}
+    <section
+      aria-label="Player"
+      className="relative flex h-16 items-center gap-2 bg-mesa px-3 md:grid md:h-24 md:grid-cols-[1fr_minmax(20rem,2fr)_1fr] md:gap-6 md:px-6"
+    >
+      <MiniProgress />
+      <div className="flex min-w-0 flex-1 items-center gap-1">
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-label={`Open player, ${track.title} by ${track.artist}`}
+          className="flex min-w-0 items-center gap-3 rounded-lg text-left max-md:flex-1"
+        >
+          <TrackCover track={track} className="size-11 shrink-0 rounded-full md:size-14" />
+          <span className="min-w-0">
+            <span className="block truncate font-semibold">{track.title}</span>
+            {p.error ? (
+              <span className="block truncate text-sm text-marigold">{p.error}</span>
+            ) : (
+              <span className="block truncate text-sm text-sage">{track.artist}</span>
+            )}
+          </span>
+        </button>
+        <LikeButton track={track} className="max-md:hidden" />
       </div>
 
-      <div className="flex flex-col items-center gap-2">
-        <div className="flex items-center gap-5">
-          <button
-            onClick={p.toggleShuffle}
-            aria-label="Shuffle"
-            className={p.shuffle ? "text-cyan" : "text-muted hover:text-soft"}
-          >
-            <Shuffle size={16} />
-          </button>
-          <button onClick={p.prev} aria-label="Previous" className="text-soft">
-            <SkipBack size={20} />
-          </button>
-          <button
-            onClick={p.toggle}
-            aria-label={p.playing ? "Pause" : "Play"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink"
-          >
-            {p.playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
-          </button>
-          <button onClick={p.next} aria-label="Next" className="text-soft">
-            <SkipForward size={20} />
-          </button>
-          <button
-            onClick={p.cycleRepeat}
-            aria-label="Repeat"
-            className={p.repeat === "off" ? "text-muted hover:text-soft" : "text-cyan"}
-          >
-            <RepeatIcon size={16} />
-          </button>
+      <div className="flex flex-col items-center gap-1">
+        <div className="flex items-center gap-1 md:gap-2">
+          <span className="max-md:hidden">
+            <ShuffleButton />
+          </span>
+          <IconButton label="Previous" onClick={p.prev} className="max-md:hidden">
+            <SkipBack size={20} fill="currentColor" />
+          </IconButton>
+          <PlayPauseButton />
+          <IconButton label="Next" onClick={p.next}>
+            <SkipForward size={20} fill="currentColor" />
+          </IconButton>
+          <span className="max-md:hidden">
+            <RepeatButton />
+          </span>
         </div>
-        <div className="flex w-full max-w-xl items-center gap-3 text-xs text-muted">
-          <span className="w-10 text-right tabular-nums">{fmt(p.time)}</span>
-          <input
-            type="range"
-            min={0}
-            max={p.duration || 0}
-            step={0.5}
-            value={Math.min(p.time, p.duration || 0)}
-            onChange={(e) => p.seek(Number(e.target.value))}
-            aria-label="Seek"
-            className="h-1 flex-1 accent-cyan"
-          />
-          <span className="w-10 tabular-nums">{fmt(p.duration)}</span>
+        <div className="w-full max-md:hidden">
+          <SeekRidge />
         </div>
       </div>
 
-      <div className="hidden items-center justify-end gap-2 text-muted sm:flex">
-        <Volume2 size={16} />
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.01}
-          value={p.volume}
-          onChange={(e) => p.setVolume(Number(e.target.value))}
-          aria-label="Volume"
-          className="h-1 w-28 accent-cyan"
-        />
+      <div className="flex items-center justify-end gap-2 max-md:hidden">
+        <span className="max-lg:hidden">
+          <Volume />
+        </span>
+        <IconButton label="Open player and queue" onClick={onExpand}>
+          <ChevronUp size={20} />
+        </IconButton>
       </div>
-    </footer>
+      {p.error && (
+        <p role="alert" className="sr-only">
+          {p.error}
+        </p>
+      )}
+    </section>
   );
 }
