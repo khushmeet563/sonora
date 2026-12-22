@@ -1,5 +1,6 @@
 "use client";
 
+import type Hls from "hls.js";
 import {
   createContext,
   useCallback,
@@ -46,6 +47,7 @@ export function usePlayer(): PlayerApi {
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
+  const hlsRef = useRef<Hls | null>(null);
   const endedRef = useRef<() => void>(() => {});
 
   const [queue, setQueue] = useState<Track[]>([]);
@@ -88,6 +90,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("ended", onEnded);
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      hlsRef.current?.destroy();
+      hlsRef.current = null;
     };
   }, []);
 
@@ -102,16 +106,37 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         setError(null);
         setTime(0);
         const url = await resolveStreamUrl(current);
+        // Browsers other than Safari need hls.js to play HLS (.m3u8) streams.
+        const HlsPlayer = new URL(url).pathname.endsWith(".m3u8")
+          ? (await import("hls.js")).default
+          : null;
         if (cancelled) {
           if (url.startsWith("blob:")) URL.revokeObjectURL(url);
           return;
         }
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
         urlRef.current = url.startsWith("blob:") ? url : null;
-        audio.src = url;
+        hlsRef.current?.destroy();
+        hlsRef.current = null;
+        if (HlsPlayer?.isSupported()) {
+          const hls = new HlsPlayer();
+          hlsRef.current = hls;
+          hls.on(HlsPlayer.Events.ERROR, (_event, data) => {
+            if (!data.fatal || hlsRef.current !== hls) return;
+            hls.destroy();
+            hlsRef.current = null;
+            audio.pause();
+            setError("Could not play this track.");
+          });
+          hls.loadSource(url);
+          hls.attachMedia(audio);
+        } else {
+          audio.src = url;
+        }
         await audio.play();
       } catch (e) {
         if (!cancelled) {
+          audio.pause();
           setError(e instanceof Error ? e.message : "Could not play this track.");
         }
       }

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Library, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Compass, Home, Library, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const items = [
   { href: "/", label: "Home", icon: Home },
+  { href: "/discover", label: "Discover", icon: Compass },
   { href: "/library", label: "Your Library", icon: Library },
 ];
 

@@ -1,4 +1,4 @@
-export type TrackSource = "local" | "jamendo" | "radio";
+export type TrackSource = "local" | "epidemic" | "jamendo" | "radio";
 
 export type Track = {
   id: string;
