@@ -13,7 +13,8 @@ All four typefaces are free under the SIL Open Font License. The logos are drawn
 
 ## Folders
 
-- `mokri-brand-guide.pdf`: overview, usage sheet and brand board for each direction.
+- `mokri-all-brands.pdf`: all four directions in one landscape PDF. Each has its logo and colour sheet, mockups, visiting card and promo posts.
+- `cards/`: visiting cards. The `-print.pdf` files are vector, 89 x 51 mm with 3 mm bleed and trim boxes set. The PNG files are previews at trim size.
 - `logos/`: every logo as SVG (vector, for print) and PNG (2400 px, transparent), in brand colours, black and white.
 - `boards/`: the four brand boards.
 - `mockups/`: product mockups.
@@ -23,7 +24,8 @@ All four typefaces are free under the SIL Open Font License. The logos are drawn
 ## Before you print or publish
 
 - The mockups are 3D renders, not photographs of real products.
-- Visiting cards carry placeholder text (`NAME SURNAME`, `FOUNDER`). The hang-tag barcode is decorative and will not scan.
+- Visiting cards carry placeholder text: name, title, phone, email and website. Replace all of it before printing. The print files are RGB, so ask the printer to convert them to CMYK or match spot colours.
+- The hang-tag barcode is decorative and will not scan.
 - Taglines and post copy are suggestions.
 - The name has not been checked for trademarks or domain availability.
 - For thread, foil or anything under 40 mm wide, use the Atelier small-use logo.
