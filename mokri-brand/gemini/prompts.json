@@ -1,0 +1,117 @@
+{
+ "a1_tote": {
+  "logo": "01-block/mokri-block-emblem-night-cobalt.png",
+  "ratio": "5:4",
+  "prompt": "A heavy natural canvas tote with cobalt blue straps hanging from a peg on a warm grey plaster wall, emblem printed at the centre, low hard sun throwing a long shadow to the left. Straight-on, 85mm."
+ },
+ "a2_bag": {
+  "logo": "01-block/mokri-block-wordmark-night.png",
+  "ratio": "5:4",
+  "prompt": "A stone-coloured paper shopping bag with navy rope handles standing on grey concrete, navy wordmark low on the front panel, late sun, crisp diagonal shadow. Three-quarter view, slightly above."
+ },
+ "a3_sweat": {
+  "logo": "01-block/mokri-block-wordmark-night.png",
+  "ratio": "4:5",
+  "prompt": "A heavyweight oat marl sweatshirt on a black hanger against a warm grey wall, small navy wordmark across the chest, soft folds in the sleeves, directional window light."
+ },
+ "a4_tags": {
+  "logo": "01-block/mokri-block-emblem-night-cobalt.png",
+  "ratio": "5:4",
+  "prompt": "Two thick chalk-white hang tags with clipped corners on black cord, resting on folded beige canvas, navy emblem centred on the front tag, the second tag blank. Raking sun, close-up."
+ },
+ "a5_tee": {
+  "logo": "01-block/mokri-block-emblem-chalk-cobalt.png",
+  "ratio": "4:5",
+  "prompt": "Back view of an adult model from the neck down in an oversized navy heavyweight T-shirt, large chalk emblem across the upper back, pale plaster wall, bright side light, face out of frame."
+ },
+ "a6_cap": {
+  "logo": "01-block/mokri-block-wordmark-night.png",
+  "ratio": "5:4",
+  "prompt": "A chalk cotton cap with a navy brim on a seamless cobalt blue background, navy wordmark embroidered on the front panels, hard key light and short shadow."
+ },
+ "b1_tee": {
+  "logo": "02-stencil/mokri-stencil-wordmark-clay.png",
+  "ratio": "4:5",
+  "prompt": "An adult model cropped at the chin in an oversized cream T-shirt, clay-red stencil wordmark across the chest, burnt orange wall, warm afternoon sun."
+ },
+ "b2_sign": {
+  "logo": "02-stencil/mokri-stencil-wordmark-clay.png",
+  "ratio": "4:5",
+  "prompt": "A rounded rectangular blade sign with a glossy clay-red metal frame and cream face fixed to a white building, wordmark on the face in near-black, seen from below, clear daylight."
+ },
+ "b3_box": {
+  "logo": "02-stencil/mokri-stencil-wordmark-clay.png",
+  "ratio": "4:5",
+  "prompt": "A closed cream mailer box on a sand-coloured surface, clay-red wordmark across the lid, high three-quarter angle, soft sun and a clean shadow."
+ },
+ "b4_caps": {
+  "logo": "02-stencil/mokri-stencil-stacked-oat.png",
+  "ratio": "4:5",
+  "prompt": "Three cotton caps stacked in clay red, oat and khaki on a pale grey background, small woven stacked-logo patch on the side of each, side view, soft studio light."
+ },
+ "b5_tags": {
+  "logo": "02-stencil/mokri-stencil-stacked-oat.png",
+  "ratio": "4:5",
+  "prompt": "A square clay-red hang tag with the stacked logo in cream over a taller cream tag, white cotton cord, lying on folded natural canvas, raking light, close-up."
+ },
+ "b6_bag": {
+  "logo": "02-stencil/mokri-stencil-wordmark-clay.png",
+  "ratio": "4:5",
+  "prompt": "A hand holding a cream paper shopping bag with terracotta handles against a solid terracotta background, wordmark repeated three times down the front, studio light."
+ },
+ "c1_cards": {
+  "logo": "03-atelier/mokri-atelier-wordmark-black.png",
+  "ratio": "3:2",
+  "prompt": "A neat stack of thick cream cotton business cards, black wordmark letterpressed at the centre, beside a few matte black cards, on dark brown honed stone, low sun, shallow depth of field."
+ },
+ "c2_box": {
+  "logo": "03-atelier/mokri-atelier-small-use-brass.png",
+  "ratio": "4:5",
+  "prompt": "A square matte black gift box tied with an ivory satin ribbon and bow, small brass foil wordmark on the lower right of the lid clear of the ribbon, warm limestone surface, long shadow."
+ },
+ "c3_label": {
+  "logo": "03-atelier/mokri-atelier-wordmark-black.png",
+  "ratio": "4:5",
+  "prompt": "Macro of an ivory satin woven label stitched at its corners inside a charcoal wool coat, black wordmark woven at the centre, visible twill texture, soft raking light."
+ },
+ "c4_store": {
+  "logo": "03-atelier/mokri-atelier-small-use-brass.png",
+  "ratio": "16:9",
+  "prompt": "Slim brushed brass letters mounted just off a pale limestone boutique facade, spelling the wordmark, leaf shadows falling across the wall in morning sun, slight side angle."
+ },
+ "c5_gbag": {
+  "logo": "03-atelier/mokri-atelier-small-use-bone.png",
+  "ratio": "4:5",
+  "prompt": "A black garment bag hanging from a brass rail in a quiet bone-coloured dressing room, small ivory wordmark on the chest, the hem of a camel wool coat just visible below, side light."
+ },
+ "d1_beanie": {
+  "logo": "04-drape/mokri-drape-mark-wine.png",
+  "ratio": "1:1",
+  "prompt": "A deep burgundy chunky rib-knit beanie on a pale stone surface, cream canvas patch stitched to the cuff with the burgundy logo, warm window light, close-up."
+ },
+ "d2_neck": {
+  "logo": "04-drape/mokri-drape-mark-wine.png",
+  "ratio": "3:2",
+  "prompt": "Macro of the inside neck of a cream heavyweight T-shirt, ribbed collar curving through the frame, a stitched cream canvas label with the burgundy logo, visible jersey knit."
+ },
+ "d3_tote": {
+  "logo": "04-drape/mokri-drape-mark-wine.png",
+  "ratio": "4:5",
+  "prompt": "An adult cropped from the shoulders to the knees walking on a city street with a cream canvas tote on the shoulder, large burgundy logo on the bag, soft morning light, face out of frame."
+ },
+ "d4_book": {
+  "logo": "04-drape/mokri-drape-mark-wine.png",
+  "ratio": "1:1",
+  "prompt": "A burgundy leather notebook with an elastic band on pale stone, logo blind-debossed into the cover, tone on tone, raking light, high three-quarter angle."
+ },
+ "d5_scarf": {
+  "logo": "04-drape/mokri-drape-mark-cream.png",
+  "ratio": "4:5",
+  "prompt": "A burgundy and cream jacquard wool scarf with fringe draped over a dark wooden chair back, the logo knitted large into the panel, sun across a pale floor."
+ },
+ "d6_cap": {
+  "logo": "04-drape/mokri-drape-mark-wine.png",
+  "ratio": "1:1",
+  "prompt": "A cream cotton cap on a solid burgundy background, burgundy logo embroidered on the front panels, three-quarter view, studio light."
+ }
+}
